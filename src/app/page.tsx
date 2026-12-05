@@ -4,10 +4,9 @@ import { totalsFor } from "@/lib/fundraisers";
 import { getIntSetting } from "@/lib/settings";
 import { computeFees, formatEUR, formatRate } from "@/lib/money";
 import { FundraiserCard } from "@/components/FundraiserCard";
-import { HeroVisual } from "@/components/HeroVisual";
 import { Faq } from "@/components/Faq";
 import { AdSlot } from "@/components/AdSlot";
-import { SLOGAN } from "@/lib/brand";
+import { SLOGAN, BRAND } from "@/lib/brand";
 
 export const dynamic = "force-dynamic";
 
@@ -30,36 +29,42 @@ export default async function Home() {
 
   return (
     <>
-      {/* HERO */}
-      <section className="relative overflow-hidden">
-        <div className="absolute inset-0 -z-10 bg-[radial-gradient(60%_60%_at_80%_10%,#F3ECE1_0%,transparent_70%),radial-gradient(50%_50%_at_0%_100%,#E1EBE6_0%,transparent_70%)]" />
-        <div className="container-page grid items-center gap-14 pb-20 pt-14 sm:pt-20 lg:grid-cols-[1.1fr_1fr] lg:pb-28">
-          <div className="animate-fade-up">
-            <p className="eyebrow">Cagnottes solidaires après un décès</p>
-            <h1 className="h-display mt-5 text-[42px] leading-[1.05] sm:text-6xl lg:text-[68px]">
-              Quand le deuil arrive, personne ne devrait faire face <em className="text-sauge-600">seul</em>.
+      {/* HERO : photo en fond, texte à gauche */}
+      <section className="relative isolate overflow-hidden bg-[#0b0b0b] text-white">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/images/hero-portrait.jpg"
+          alt=""
+          className="absolute inset-x-0 top-0 -z-10 h-[62%] w-full object-cover object-[50%_18%] sm:h-[70%] lg:inset-x-auto lg:right-0 lg:h-full lg:w-[58%] lg:object-[50%_15%]"
+        />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#0b0b0b] from-45% via-[#0b0b0b]/70 via-60% to-transparent lg:bg-gradient-to-r lg:from-0% lg:via-50% lg:from-[#0b0b0b] lg:via-[#0b0b0b]/85 lg:to-transparent" />
+        <div className="container-page flex items-end pb-16 pt-[72vw] sm:pt-[56vw] lg:items-center lg:pb-24 lg:pt-24">
+          <div className="max-w-xl animate-fade-up">
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-ambre-400">Cagnottes solidaires après un décès</p>
+            <h1 className="mt-5 font-serif text-[42px] leading-[1.05] tracking-tight sm:text-6xl lg:text-[64px]">
+              Quand le deuil arrive, personne ne devrait faire face <em className="text-ambre-400">seul</em>.
             </h1>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-pierre">
+            <p className="mt-6 font-serif text-2xl text-ambre-400 sm:text-[28px]">« {BRAND} vous aidera à prendre ses 6,6 % »</p>
+            <p className="mt-4 text-lg leading-relaxed text-white/80">
               {SLOGAN} Créez une cagnotte en mémoire d’un proche et permettez à votre entourage d’aider la famille, simplement et en toute confiance.
             </p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <Link href="/creer" className="btn-primary px-8 py-4 text-base">Créer une cagnotte</Link>
-              <Link href="/cagnottes" className="btn-secondary px-8 py-4 text-base">Découvrir les cagnottes</Link>
+              <Link href="/cagnottes" className="btn border border-white/30 px-8 py-4 text-base text-white hover:bg-white/10">Découvrir les cagnottes</Link>
             </div>
-            <ul className="mt-10 flex flex-wrap gap-x-7 gap-y-3 text-sm text-pierre">
+            <ul className="mt-10 flex flex-wrap gap-x-7 gap-y-3 text-sm text-white/70">
               {["Création gratuite", "Chaque cagnotte vérifiée", "Frais affichés avant chaque don"].map((t) => (
                 <li key={t} className="flex items-center gap-2">
-                  <svg viewBox="0 0 20 20" className="h-4 w-4 text-sauge-600" fill="none" stroke="currentColor" strokeWidth="2"><path d="m5 10 3.5 3.5L15 7" /></svg>
+                  <svg viewBox="0 0 20 20" className="h-4 w-4 text-ambre-400" fill="none" stroke="currentColor" strokeWidth="2"><path d="m5 10 3.5 3.5L15 7" /></svg>
                   {t}
                 </li>
               ))}
             </ul>
           </div>
-          <HeroVisual />
         </div>
       </section>
 
-      <div className="container-page">
+      <div className="container-page pt-10">
         <AdSlot placement="HOME_BANNER" />
       </div>
 

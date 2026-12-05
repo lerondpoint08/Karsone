@@ -15,6 +15,8 @@ export const metadata: Metadata = {
   description: `${SLOGAN} Créez une cagnotte en mémoire d’un proche et permettez à votre entourage de soutenir la famille.`,
   openGraph: { siteName: BRAND, locale: "fr_FR", type: "website" },
   icons: { icon: "/icon.svg" },
+  // Version de démonstration : non indexée par les moteurs de recherche
+  ...(process.env.NEXT_PUBLIC_NOINDEX === "oui" ? { robots: { index: false, follow: false } } : {}),
 };
 
 export const viewport: Viewport = { themeColor: "#FBF8F3", width: "device-width", initialScale: 1 };

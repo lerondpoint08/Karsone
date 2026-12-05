@@ -20,7 +20,7 @@ export function CookieBanner() {
   return (
     <div role="dialog" aria-label="Gestion des cookies" className="fixed inset-x-3 bottom-3 z-50 mx-auto max-w-2xl rounded-2xl border border-sable-200 bg-white p-4 shadow-xl sm:p-5 animate-fade-up sm:inset-x-6">
       <p className="text-sm leading-relaxed text-encre/90 sm:text-[15px]">
-        Nous utilisons uniquement les cookies nécessaires au fonctionnement du site. Aucun traceur publicitaire.
+        Nous utilisons uniquement les cookies nécessaires au fonctionnement du site. Aucun traceur publicitaire.{" "}
         <Link href="/cookies" className="underline">En savoir plus</Link>
       </p>
       <div className="mt-4 flex flex-wrap gap-2">
