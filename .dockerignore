@@ -1,0 +1,8 @@
+node_modules
+.next
+.env
+*.db
+uploads
+uploads-test
+test-results
+playwright-report

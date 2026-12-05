@@ -1,0 +1,170 @@
+// Schéma de données Veilleuse.
+// Local : SQLite. Production : remplacer provider par "postgresql" (voir docs/DEPLOIEMENT.md).
+// Les statuts sont stockés en texte pour rester compatibles SQLite / PostgreSQL ;
+// les valeurs autorisées sont définies dans src/lib/constants.ts.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id               String    @id @default(cuid())
+  email            String    @unique
+  passwordHash     String
+  name             String
+  phone            String?
+  role             String    @default("USER") // USER | ADMIN
+  status           String    @default("ACTIVE") // ACTIVE | SUSPENDED
+  sessionVersion   Int       @default(1)
+  termsAcceptedAt  DateTime
+  marketingConsent Boolean   @default(false)
+  failedLogins     Int       @default(0)
+  lockedUntil      DateTime?
+  lastLoginAt      DateTime?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+  fundraisers      Fundraiser[]
+  auditLogs        AuditLog[]
+}
+
+model Fundraiser {
+  id                  String    @id @default(cuid())
+  slug                String    @unique
+  status              String    @default("PENDING") // PENDING | ACTIVE | REJECTED | SUSPENDED | CLOSURE_REQUESTED | CLOSED
+  isDemo              Boolean   @default(false)
+  featured            Boolean   @default(false)
+  deceasedName        String
+  deceasedBirthYear   Int?
+  deceasedDeathDate   DateTime?
+  photoPath           String?
+  title               String
+  story               String
+  purpose             String    // FUNERAL | FAMILY | SUPPORT | COLLECTIVE | OTHER
+  purposeDetail       String
+  goalCents           Int?
+  endDate             DateTime?
+  commissionBps       Int       // taux figé à la création (ex. 660 = 6,6 %)
+  organizerName       String
+  organizerEmail      String
+  organizerPhone      String
+  organizerRelation   String
+  beneficiaryName     String
+  beneficiaryRelation String
+  beneficiaryEmail    String
+  beneficiaryPhone    String?
+  beneficiaryCountry  String    @default("FR")
+  honorDeclarationAt  DateTime
+  verificationStatus  String    @default("NOT_STARTED") // NOT_STARTED | PENDING | VERIFIED | REJECTED
+  pspUserRef          String?   // identifiant du bénéficiaire chez le prestataire de paiement (KYC)
+  moderationNote      String?
+  rejectionReason     String?
+  ownerId             String
+  owner               User      @relation(fields: [ownerId], references: [id])
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
+  publishedAt         DateTime?
+  closedAt            DateTime?
+  contributions       Contribution[]
+  messages            SupportMessage[]
+  payouts             Payout[]
+  reports             Report[]
+
+  @@index([status])
+}
+
+model Contribution {
+  id              String    @id @default(cuid())
+  fundraiserId    String
+  fundraiser      Fundraiser @relation(fields: [fundraiserId], references: [id])
+  amountCents     Int       // montant du don
+  commissionCents Int       // commission plateforme
+  paymentFeeCents Int       // frais de paiement estimés
+  netCents        Int       // montant estimé pour le bénéficiaire
+  commissionBps   Int
+  donorName       String
+  donorEmail      String
+  anonymous       Boolean   @default(false)
+  hideAmount      Boolean   @default(false)
+  message         String?   // publié comme message de soutien une fois le paiement confirmé
+  status          String    @default("PENDING") // PENDING | SUCCEEDED | FAILED | REFUNDED
+  provider        String    // simulation | mangopay | stripe
+  providerRef     String?
+  createdAt       DateTime  @default(now())
+  paidAt          DateTime?
+
+  @@index([fundraiserId, status])
+}
+
+model SupportMessage {
+  id           String    @id @default(cuid())
+  fundraiserId String
+  fundraiser   Fundraiser @relation(fields: [fundraiserId], references: [id])
+  authorName   String
+  content      String
+  status       String    @default("VISIBLE") // VISIBLE | HIDDEN
+  createdAt    DateTime  @default(now())
+}
+
+model Payout {
+  id           String    @id @default(cuid())
+  fundraiserId String
+  fundraiser   Fundraiser @relation(fields: [fundraiserId], references: [id])
+  amountCents  Int
+  status       String    @default("REQUESTED") // REQUESTED | PROCESSING | PAID | FAILED
+  providerRef  String?
+  note         String?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  paidAt       DateTime?
+}
+
+model Report {
+  id            String    @id @default(cuid())
+  fundraiserId  String
+  fundraiser    Fundraiser @relation(fields: [fundraiserId], references: [id])
+  reason        String
+  details       String
+  reporterEmail String?
+  status        String    @default("OPEN") // OPEN | RESOLVED | DISMISSED
+  createdAt     DateTime  @default(now())
+}
+
+model Ad {
+  id          String    @id @default(cuid())
+  title       String
+  advertiser  String
+  imagePath   String?
+  linkUrl     String
+  placement   String    // HOME_BANNER | CONTENT_PAGE | FUNDRAISER_SPONSOR | PARTNERS
+  startsAt    DateTime
+  endsAt      DateTime
+  active      Boolean   @default(true)
+  impressions Int       @default(0)
+  clicks      Int       @default(0)
+  createdAt   DateTime  @default(now())
+}
+
+model Setting {
+  key       String   @id
+  value     String
+  updatedAt DateTime @updatedAt
+}
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  actorId    String?
+  actor      User?    @relation(fields: [actorId], references: [id])
+  action     String
+  targetType String?
+  targetId   String?
+  details    String?
+  ip         String?
+  createdAt  DateTime @default(now())
+
+  @@index([createdAt])
+}

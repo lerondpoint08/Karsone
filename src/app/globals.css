@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+@theme {
+  --color-sauge-50: #f2f6f4;
+  --color-sauge-100: #e1ebe6;
+  --color-sauge-200: #c3d6cc;
+  --color-sauge-300: #9dbbac;
+  --color-sauge-400: #739a88;
+  --color-sauge-500: #5a8170;
+  --color-sauge-600: #4f6f62;
+  --color-sauge-700: #3f594f;
+  --color-sauge-800: #34483f;
+  --color-sauge-900: #2b3b34;
+  --color-creme: #fbf8f3;
+  --color-sable-50: #faf6f0;
+  --color-sable-100: #f3ece1;
+  --color-sable-200: #e8dccb;
+  --color-sable-300: #d7c4a8;
+  --color-ambre-400: #d6a873;
+  --color-ambre-500: #c8945a;
+  --color-ambre-600: #a97842;
+  --color-encre: #2e2c29;
+  --color-pierre: #6b6760;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-fraunces), ui-serif, Georgia, serif;
+  --animate-fade-up: fade-up 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-glow: glow 4s ease-in-out infinite;
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes glow {
+    0%, 100% { transform: scale(1); opacity: 0.9; }
+    50% { transform: scale(1.04); opacity: 1; }
+  }
+}
+
+html { scroll-behavior: smooth; }
+body {
+  background: var(--color-creme);
+  color: var(--color-encre);
+  -webkit-font-smoothing: antialiased;
+}
+::selection { background: var(--color-sauge-200); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+@utility container-page { @apply mx-auto w-full max-w-6xl px-5 sm:px-8;  }
+@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-[15px] font-medium transition duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sauge-600 disabled:opacity-60 disabled:cursor-not-allowed;  }
+@utility btn-primary { @apply btn bg-sauge-600 text-white shadow-sm shadow-sauge-900/10 hover:bg-sauge-700;  }
+@utility btn-secondary { @apply btn border border-sauge-600/25 bg-white text-sauge-800 hover:border-sauge-600/50 hover:bg-sauge-50;  }
+@utility btn-ghost { @apply btn px-4 text-sauge-700 hover:bg-sauge-50;  }
+@utility btn-danger { @apply btn border border-red-200 bg-white text-red-700 hover:bg-red-50;  }
+@utility btn-sm { @apply px-4 py-2 text-sm;  }
+@utility card { @apply rounded-3xl border border-sable-200/70 bg-white shadow-[0_1px_2px_rgba(46,44,41,0.04),0_8px_24px_-12px_rgba(46,44,41,0.08)];  }
+@utility label { @apply mb-1.5 block text-sm font-medium text-encre;  }
+@utility hint { @apply mt-1 text-[13px] text-pierre;  }
+@utility input { @apply block w-full rounded-xl border border-sable-300/70 bg-white px-4 py-3 text-[15px] text-encre placeholder:text-pierre/60 transition focus:border-sauge-500 focus:outline-none focus:ring-4 focus:ring-sauge-100;  }
+@utility eyebrow { @apply text-xs font-semibold uppercase tracking-[0.16em] text-sauge-600;  }
+@utility h-display { @apply font-serif font-normal tracking-tight text-encre;  }
+@utility badge { @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium;  }
+@utility table-admin { @apply w-full text-left text-sm;  }
+@utility prose-legal {
+  & h2 { @apply mt-10 mb-3 font-serif text-2xl text-encre;  }
+  & h3 { @apply mt-6 mb-2 font-semibold;  }
+  & p, & li { @apply leading-relaxed text-encre/85;  }
+  & p { @apply mb-4;  }
+  & ul { @apply mb-4 list-disc space-y-1 pl-6;  }
+}
+@utility table-admin {
+  & th { @apply border-b border-sable-200 px-3 py-2.5 text-xs font-semibold uppercase tracking-wide text-pierre;  }
+  & td { @apply border-b border-sable-100 px-3 py-3 align-top;  }
+}

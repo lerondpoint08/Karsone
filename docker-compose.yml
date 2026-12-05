@@ -1,0 +1,28 @@
+# Démarrage complet (application + PostgreSQL) sur un serveur : docker compose up -d --build
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: veilleuse
+      POSTGRES_USER: veilleuse
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?définir POSTGRES_PASSWORD dans .env}
+    volumes: [pgdata:/var/lib/postgresql/data]
+  app:
+    build:
+      context: .
+      args:
+        NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL}
+        NEXT_PUBLIC_BRAND_NAME: ${NEXT_PUBLIC_BRAND_NAME:-Veilleuse}
+    restart: unless-stopped
+    depends_on: [db]
+    ports: ["127.0.0.1:3000:3000"]   # exposé derrière un reverse proxy HTTPS (Caddy, Nginx…)
+    environment:
+      DATABASE_URL: postgresql://veilleuse:${POSTGRES_PASSWORD}@db:5432/veilleuse
+      SESSION_SECRET: ${SESSION_SECRET:?définir SESSION_SECRET}
+      PAYMENTS_MODE: ${PAYMENTS_MODE:-simulation}
+      LEGAL_VALIDATION_CONFIRMED: ${LEGAL_VALIDATION_CONFIRMED:-non}
+    volumes: [uploads:/data/uploads]
+volumes:
+  pgdata:
+  uploads:
