@@ -35,9 +35,9 @@ document.addEventListener('DOMContentLoaded',()=>{const b=document.querySelector
 b.closest('header').appendChild(n);b.addEventListener('click',()=>n.classList.toggle('o'))});
 </script>'''
     # SHARE_FIX : liens de partage vers les pages statiques
-    html=re.sub(r'[^"\s>]*opengraph-image[^"\s<]*', 'https://lerondpoint08.github.io/karsone/images/hero-portrait.jpg', html)
-    html=re.sub(r'(lerondpoint08\.github\.io/karsone)/cagnotte/([a-z0-9-]+)', lambda m: f'{m.group(1)}/cagnotte-{m.group(2)}.html', html)
-    html=re.sub(r'(https%3A%2F%2Flerondpoint08\.github\.io%2Fkarsone)%2Fcagnotte%2F([a-z0-9-]+)', lambda m: f'{m.group(1)}%2Fcagnotte-{m.group(2)}.html', html)
+    html=re.sub(r'[^"\s>]*opengraph-image[^"\s<]*', 'https://lerondpoint08.github.io/Karsone/images/hero-portrait.jpg', html)
+    html=re.sub(r'(lerondpoint08\.github\.io/Karsone)/cagnotte/([a-z0-9-]+)', lambda m: f'{m.group(1)}/cagnotte-{m.group(2)}.html', html)
+    html=re.sub(r'(https%3A%2F%2Flerondpoint08\.github\.io%2FKarsone)%2Fcagnotte%2F([a-z0-9-]+)', lambda m: f'{m.group(1)}%2Fcagnotte-{m.group(2)}.html', html)
     html=html.replace('</body>',inject+'</body>')
     return html
 for path,name in pages.items():
